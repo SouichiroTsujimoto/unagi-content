@@ -16,8 +16,8 @@ from pathlib import Path
 
 ALLOWED_EXT = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif"}
 MAX_BYTES = 5 * 1024 * 1024
-# Keep in sync with unagi media.PublicCacheControl (1 day, not immutable).
-CACHE_CONTROL = "public, max-age=86400"
+# 1 minute: same-URL replace shows up quickly; a single reading session still hits cache.
+CACHE_CONTROL = "public, max-age=60"
 
 
 def sha256_file(path: Path) -> tuple[str, int]:
