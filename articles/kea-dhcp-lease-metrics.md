@@ -18,7 +18,7 @@ https://github.com/janog57-noc/ap_mac_ip_mapping
 https://github.com/janog57-noc/stork-subnet-exporter
 
 # Kea DHCP, Kea CA, Stork Server, Stork Agentについて
-![](/images/1ca1112d5518-20260402.png)
+![](/images/1ca1112d5518-20260402.webp)
 > Serverチームで学生リーダーを務めてくださったcrashRTさんの記事から画像を引用しています
 > https://blog.crashrt.work/entry/2026/03/03/144548#DHCP%E3%81%AE%E6%A7%8B%E6%88%90
 
@@ -70,7 +70,7 @@ storkserver_subnet_pd_utilization{name="",subnet="192.168.0.0/24"} 0
 # assigned-addresses: 18446744073709551600
 
 しばらく起動して動作確認していると、一部のサブネットで明らかにおかしい数のリース数がGrafanaに表示されるようになってしまいました。
-![](/images/ac766b2738ff-20260403.png)
+![](/images/ac766b2738ff-20260403.webp)
 
 概ね2^64のような値であったことから、負の値が誤って解釈されているのではないかと考察しました。実際、KeaのAPIを直接叩いてみたところ、確かにリース数がマイナスになっていることが原因であることが確認できました。
 
@@ -223,7 +223,7 @@ APIではStork ServerのWeb UIと同様のIDとパスワードでログインし
 ---
 
 残念ながら、stork-subnet-exporterを使用するようになっても、問題は再発しました。そして改めてStork ServerのWeb UIを確認していたところ、Stork ServerのWeb UIでは正常な値が表示されているのではなく、ただ単に壊れた値のデータは表示されずグラフも消えていることを見落としていただけでした。
-![](/images/59da4efa234f-20260403.png)
+![](/images/59da4efa234f-20260403.webp)
 
 実際、Stork Server側でリース数の再計算などは行われておらず、情報のソースとなっているのはKea本体でした。
 
