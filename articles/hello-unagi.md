@@ -7,11 +7,9 @@ topics: ["Go", "Vercel", "ブログ"]
 
 zennからの移行先として、個人用の技術ブログ [unagi](https://unagi.wuhu1s.land/) を作りました。今回はその初記事です。
 
-リポジトリ: [SouichiroTsujimoto/unagi](https://github.com/SouichiroTsujimoto/unagi))
+リポジトリ: [SouichiroTsujimoto/unagi](https://github.com/SouichiroTsujimoto/unagi)
 
-これを作るにあたって、まずフルスタックGoテンプレートunigoを作りました。ワンバイナリで完結するWebアプリを開発するための、Goスタックテンプレートです。
-
-[SouichiroTsujimoto/unigo-template](https://github.com/SouichiroTsujimoto/unigo-template)
+これを作るにあたって、まずフルスタックGoテンプレート[unigo](https://github.com/SouichiroTsujimoto/unigo-template)を作りました。ワンバイナリで完結するWebアプリを開発するためのテンプレートです。
 
 # 動機
 
