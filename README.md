@@ -1,6 +1,6 @@
 # unagi-content
 
-[unagi](https://github.com/SouichiroTsujimoto/unagi)の記事・画像の正本です。
+[unagi](https://github.com/SouichiroTsujimoto/unagi)の記事・画像の管理。
 
 - `articles/<slug>.md`: frontmatterは`title`、`emoji`、`type`、`topics`だけ
 - `images/`: 記事から`/images/<filename>`で参照する
