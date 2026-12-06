@@ -177,7 +177,7 @@ $$
 
 愚直に書いていきます。まずは物体1つで、映り込み(反射)を計算しない方針で書いてみます。
 
-```python
+```mojo
 from max.gpu.host import DeviceContext
 from max.gpu import block_dim, block_idx, thread_idx
 from std.sys import has_accelerator
@@ -281,7 +281,7 @@ def main() raises:
 
 ところどころ説明していきます
 
-```python
+```mojo
 def render_kernel(
     pixels: TileTensor[DType.uint8, type_of(img_layout), MutAnyOrigin],
 ):
@@ -319,7 +319,7 @@ https://max.modular.com/gpu/architecture/
 
 TileTensorはバッファに対してレイアウトを与えられます。他の言語で言うところのviewみたいな(恐らく)。
 
-```python
+```mojo
 comptime Vec3 = SIMD[DType.float32, 4]
 ```
 
@@ -329,7 +329,7 @@ MojoではSIMDが第一級の型として扱われています。実はDType.flo
 https://mojo-lang.com/miji/advanced/simd
 
 
-```python
+```mojo
     var header = "P6\n" + String(WIDTH) + " " + String(HEIGHT) + "\n255\n"
     var pixel_span = Span(unsafe_ptr=host_buf.unsafe_ptr(), length=BUF_SIZE)
 
@@ -350,7 +350,7 @@ https://mojo-lang.com/miji/advanced/simd
 
 ## 物体を増やしてみる
 
-```python
+```mojo
 @fieldwise_init
 struct Sphere(ImplicitlyCopyable):
     var p: Vec3
@@ -456,7 +456,7 @@ def render_kernel(
 
 ## 反射させる
 
-```python
+```mojo
     var ray_origin = Vec3(0.0)
     var ray_direction = v
     var weight = Vec3(1.0, 1.0, 1.0, 0.0)
@@ -550,7 +550,7 @@ ray_origin, ray_directionを取り直しながら、forループで繰り返す�
 
 先ほどまでのコードでは、カーネル内でsphereを定義して座標を指定していました。もっと大量に並べてみたらどうなるでしょうか。
 
-```python
+```mojo
     for _ in range(loop):
         var min_t = Float32(0.0)
         var hit_i = -1
@@ -574,7 +574,7 @@ ray_origin, ray_directionを取り直しながら、forループで繰り返す�
 
 ![](/images/mojo-max-raytracing_256.png)
 
-```python
+```mojo
 ctx.enqueue_function[render_kernel](
     dev_tensor,
     grid_dim=(ceildiv(WIDTH, 8), ceildiv(HEIGHT, 8)),
@@ -600,7 +600,7 @@ std.timeのperf_counter_nsを用いて、このように10回の計算の平均�
 
 そこで、sphereの配置をhost側で行うように変更してみます。
 
-```python
+```mojo
 def main() raises:
     comptime if not has_accelerator():
         print("No compatible GPU found")
