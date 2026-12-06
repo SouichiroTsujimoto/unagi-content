@@ -125,7 +125,7 @@ $$
 
 で求められます。($n$ は鏡面反射指数)
 ![alt text](/images/mojo-max-raytracing_image.png)
-https://www.momoyama-usagi.com/entry/info-cv01#gsc.tab=0
+([参照](https://www.momoyama-usagi.com/entry/info-cv01#gsc.tab=0))
 
 $\mathbf{N} = \dfrac{\mathbf{P} - \mathbf{P}_1}{|\mathbf{P} - \mathbf{P}_1|}$、$\mathbf{L}$、$\mathbf{v}$ はそれぞれ単位ベクトルなので
 
