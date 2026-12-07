@@ -5,7 +5,7 @@ type: "tech"
 topics: ["Mojo", "MAX", "GPU", "3DCG"]
 ---
 
-この記事は [KMC Advent Calender 2026](https://adventar.org/calendars/13527) の12/5の記事です。1日遅刻しました。
+この記事は [KMC Advent Calendar 2026](https://adventar.org/calendars/13527) の12/5の記事です。1日遅刻しました。
 
 Mojoという言語をご存知でしょうか。LLVMの開発者であるChris Lattnerが現在Modular社で開発しているAI開発向け言語です。
 
