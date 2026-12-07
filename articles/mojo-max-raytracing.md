@@ -12,7 +12,7 @@ Mojoという言語をご存知でしょうか。LLVMの開発者であるChris 
 Pythonのような見た目ですが、RustやZigのようなtrait/所有権/comptimeなどの現代的な言語機能を持っている面白い言語で、LLVMの新しい中間表現であるMLIRを用いることも特徴的です。
 https://mojolang.org/
 
-MAXはNVIDIA/AMD/Appleなどの複数種類のGPUアーキテクチャに対応するAIプラットフォームです。mojoでカーネルを記述することができます。
+MAXはNVIDIA/AMD/Appleなどの複数種類のGPUアーキテクチャに対応するAIフレームワークです。mojoでカーネルを記述することができます。
 
 役割としては公式サイトの図がわかりやすいです。
 ![](/images/mojo-max-raytracing_img1.png)
